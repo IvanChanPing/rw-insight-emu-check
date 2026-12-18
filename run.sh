@@ -7,7 +7,7 @@ PKG=com.ruivop.real_weather_recovered
 adb root > out/root.txt 2>&1; sleep 3; adb wait-for-device
 adb install -r -g app.apk > out/install.txt 2>&1
 adb shell dumpsys package $PKG | grep -iE 'primaryCpuAbi|versionCode' > out/pkg.txt
-adb emu geo fix -46.63 -23.55 || true
+adb emu geo fix -0.1276 51.5072 || true
 adb shell settings put secure location_mode 3 || true
 adb logcat -c
 adb logcat -b all -v time > out/logcat.txt 2>&1 &
