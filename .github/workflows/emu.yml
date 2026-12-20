@@ -26,7 +26,7 @@ jobs:
           pkg=com.ruivop.real_weather_recovered
           adb install -g app.apk > evidence/install.txt
           adb shell dumpsys package "$pkg" | grep -E 'versionCode=|primaryCpuAbi=' > evidence/pkg.txt
-          adb emu geo fix 151.2093 -33.8688
+          adb emu geo fix 139.6917 35.6895
           adb logcat -c
           adb logcat -b all -v time > evidence/logcat.txt 2>&1 &
           adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > evidence/launch.txt
@@ -57,11 +57,11 @@ jobs:
       - name: Exercise dashboard
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: 34
+          api-level: 36
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu software -noaudio -no-boot-anim -no-snapshot > evidence/emulator.log 2>&1
+          emulator-options: -no-window -gpu software -noaudio -no-boot-anim -no-snapshot -verbose > evidence/emulator.log 2>&1
           script: bash check.sh
       - name: Protect diagnostic output
         if: always()
