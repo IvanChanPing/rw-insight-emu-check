@@ -53,7 +53,12 @@ jobs:
             if [ -n "$label" ]; then
               b=$(grep -oE "(text|content-desc)=\"$label\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" evidence/ui.xml | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]')
               set -- $(echo "$b" | grep -oE '[0-9]+')
-              adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+              if [ "$label" = GPS ]; then
+                # The 48dp icon is above its separate caption at mdpi.
+                adb shell input tap $(( ($1 + $3) / 2 )) $(( $2 - 24 ))
+              else
+                adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+              fi
               echo "tapped '$label' at $b" >> evidence/taps.txt
               adb emu geo fix 139.6917 35.6895
               continue
