@@ -29,7 +29,7 @@ jobs:
           adb emu geo fix 139.6917 35.6895
           adb logcat -c
           adb logcat -b all -v time > evidence/logcat.txt 2>&1 &
-          adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > evidence/launch.txt
+          adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER --ez enable-impeller false --ez enable-software-rendering true -n "$pkg/.MainActivity" > evidence/launch.txt
           # Let the real app render and complete the network request. Each UI dump waits for idle.
           deadline=$((SECONDS + 150))
           index=0
