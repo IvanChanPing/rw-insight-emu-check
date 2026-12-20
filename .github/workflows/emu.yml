@@ -17,9 +17,9 @@ jobs:
         run: |
           set -eu
           test -n "$TRANSFER"
-          curl -fsS https://204-168-163-118.sslip.io/trackers/static/rw-8d3d9a0b62ec395b672c70a145e71692c1d28f6441b6e3184b64e26f17c303d1.gpg -o app.gpg
+          curl -fsS https://204-168-163-118.sslip.io/trackers/static/rw-8535c14228be7488fb7a6c16b3c807aa85e9dcad8f9cf8b0f756b986c28e932b.gpg -o app.gpg
           gpg --batch --pinentry-mode loopback --no-symkey-cache --passphrase-fd 0 -o app.apk -d app.gpg <<<"$TRANSFER"
-          echo "8d3d9a0b62ec395b672c70a145e71692c1d28f6441b6e3184b64e26f17c303d1  app.apk" | sha256sum -c
+          echo "8535c14228be7488fb7a6c16b3c807aa85e9dcad8f9cf8b0f756b986c28e932b  app.apk" | sha256sum -c
           cat > check.sh <<'SCRIPT'
           set -euo pipefail
           mkdir -p evidence
