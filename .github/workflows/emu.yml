@@ -36,8 +36,14 @@ jobs:
           while (( SECONDS < deadline )); do
             index=$((index+1))
             adb exec-out screencap -p > "evidence/$index.png"
-            adb shell uiautomator dump /sdcard/insight.xml > /dev/null
-            adb pull /sdcard/insight.xml evidence/ui.xml >/dev/null
+            xml="/sdcard/insight-$index.xml"
+            adb shell uiautomator dump "$xml" > "evidence/dump-$index.txt" 2>&1
+            if ! adb shell test -s "$xml"; then
+              adb get-state | grep -qx device
+              continue
+            fi
+            adb pull "$xml" evidence/ui.xml >/dev/null
+            grep -Fq "$pkg" evidence/ui.xml || continue
             if grep -Fq 'Weather Insight' evidence/ui.xml; then
               echo 'Dashboard title observed'
               exit 0
