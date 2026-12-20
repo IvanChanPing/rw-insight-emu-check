@@ -26,7 +26,7 @@ jobs:
           pkg=com.ruivop.real_weather_recovered
           adb install -g app.apk > evidence/install.txt
           adb shell dumpsys package "$pkg" | grep -E 'versionCode=|primaryCpuAbi=' > evidence/pkg.txt
-          adb emu geo fix 139.6917 35.6895
+          adb emu geo fix 151.2093 -33.8688
           adb logcat -c
           adb logcat -b all -v time > evidence/logcat.txt 2>&1 &
           adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER --ez enable-impeller false --ez enable-software-rendering true -n "$pkg/.MainActivity" > evidence/launch.txt
@@ -43,7 +43,7 @@ jobs:
               continue
             fi
             adb pull "$xml" evidence/ui.xml >/dev/null
-            adb emu geo fix 139.6917 35.6895 >/dev/null
+            adb emu geo fix 151.2093 -33.8688 >/dev/null
             label=''
             if grep -Fq 'package="com.google.android.gms"' evidence/ui.xml && grep -Fq 'Location Accuracy' evidence/ui.xml && grep -Fq 'text="Turn on"' evidence/ui.xml; then
               label='Turn on'
@@ -60,7 +60,7 @@ jobs:
                 adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
               fi
               echo "tapped '$label' at $b" >> evidence/taps.txt
-              adb emu geo fix 139.6917 35.6895
+              adb emu geo fix 151.2093 -33.8688
               continue
             fi
             grep -Fq "$pkg" evidence/ui.xml || continue
