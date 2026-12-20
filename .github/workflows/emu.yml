@@ -60,7 +60,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu software -noaudio -no-boot-anim -no-snapshot
           script: bash check.sh
       - name: Protect diagnostic output
         if: always()
@@ -69,6 +69,11 @@ jobs:
         run: |
           set -eu
           test -n "$TRANSFER"
+          mkdir -p evidence
+          sudo dmesg | grep -Ei 'qemu|emulator|oom|killed process|segfault' > evidence/host.txt || echo 'No kernel match'
+          for db in /tmp/android-runner/emu-crash-*.db; do
+            if test -e "$db"; then cp -r "$db" evidence/; fi
+          done
           tar czf evidence.tgz evidence
           gpg --batch --pinentry-mode loopback --no-symkey-cache --passphrase-fd 0 --symmetric --cipher-algo AES256 -o evidence.gpg evidence.tgz <<<"$TRANSFER"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
