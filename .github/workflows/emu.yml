@@ -17,11 +17,11 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Verify private test build
         env:
-          TRANSFER: ${{ secrets.RW_EMU_TRANSFER_2014 }}
+          TRANSFER: ${{ secrets.RW_EMU_TRANSFER_2015 }}
         run: |
           set -eu
           test -n "$TRANSFER"
-          curl -fsS https://204-168-163-118.sslip.io/trackers/static/rw-2014-${{ matrix.build }}.gpg -o app.gpg
+          curl -fsS https://204-168-163-118.sslip.io/trackers/static/rw-2015-${{ matrix.build }}.gpg -o app.gpg
           gpg --batch --pinentry-mode loopback --no-symkey-cache --passphrase-fd 0 -o app.apk -d app.gpg <<<"$TRANSFER"
           sha256sum app.apk
           cat > check.sh <<'SCRIPT'
@@ -71,6 +71,8 @@ jobs:
             if grep -Fq 'WEATHER INSIGHT' evidence/ui.xml && grep -Eq 'Tomorrow will be|expected tomorrow|expected over the next' evidence/ui.xml; then
               adb exec-out screencap -p > "evidence/$((index+1)).png"
               echo 'Dashboard title observed'
+              for n in $(seq 1 60); do adb shell true; sleep 3; done
+              adb exec-out screencap -p > evidence/final.png
               exit 0
             fi
           done
@@ -93,7 +95,7 @@ jobs:
       - name: Protect diagnostic output
         if: always()
         env:
-          TRANSFER: ${{ secrets.RW_EMU_TRANSFER_2014 }}
+          TRANSFER: ${{ secrets.RW_EMU_TRANSFER_2015 }}
         run: |
           set -eu
           test -n "$TRANSFER"
